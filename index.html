@@ -326,7 +326,7 @@ section{padding:60px 0}
 <div class="stats">
 <div class="stat"><b data-to="7">0</b><span>Tools built</span></div>
 <div class="stat g"><b data-to="6">0</b><span>Interactive demos</span></div>
-<div class="stat y"><b data-to="2">0</b><span>Systems · Gold &amp; Green</span></div>
+<div class="stat y"><b data-to="2">0</b><span>Systems · PROCGEL &amp; SCMS</span></div>
 <div class="stat"><b data-to="12">0</b><span>Stage repair flow</span></div>
 </div>
 <div class="heroFoot">
@@ -347,7 +347,7 @@ section{padding:60px 0}
 </div>
 <div class="filters rv" id="filters"></div>
 <div class="suite" id="suiteGrid"></div>
-<p class="suiteNote rv">◆ Gold = earlier SCM tools · ◆ Green = SCMS, the supply chain management system built after.</p>
+<p class="suiteNote rv">◆ Gold = PROCGEL, the earlier SCM tools · ◆ Green = SCMS, the supply chain management system built after.</p>
 </div></section>
 
 <!-- ROLE -->
@@ -573,7 +573,7 @@ const projects=[
  detail:()=>`
   <span class="eyebrow">Project 05 · SCMS Home &amp; Control Room</span>
   <h2>SCMS <span>Control Room</span></h2>
-  <p class="lead">SCMS is the supply chain management system built after the gold-era tools. This page is its home: every module in one place, and a Control Room mode made for a TV on the logistics office wall.</p>
+  <p class="lead">SCMS is the supply chain management system built after the PROCGEL tools. This page is its home: every module in one place, and a Control Room mode made for a TV on the logistics office wall.</p>
   <div class="cardFoot" style="margin:18px 0 0"><a class="btn primary" href="scms-control-room/index.html">Open Live Demo →</a><a class="btn" href="scms-control-room/index.html#room">Open Control Room →</a></div>
   <div class="block two">
    <div class="box"><h3>The challenge</h3><ul><li>Each module had its own page and its own alerts.</li><li>Supervisors had to open four screens to see what was late.</li><li>No shared "what do we act on now" list for the team.</li></ul></div>
@@ -663,11 +663,11 @@ const projects=[
 /* =========================================================
    SUITE LAUNCHER + TICKER + COUNTERS + REVEAL
    ========================================================= */
-const CATS=[['all','All tools'],['scms','SCMS (green)'],['gel','Earlier tools (gold)'],['proc','Procurement'],['log','Logistics'],['mon','Monitoring'],['auto','Automation']];
+const CATS=[['all','All tools'],['scms','SCMS (green)'],['gel','PROCGEL (gold)'],['proc','Procurement'],['log','Logistics'],['mon','Monitoring'],['auto','Automation']];
 const plain=h=>h.replace(/<[^>]+>/g,'');
 $('#filters').innerHTML=CATS.map(([k,l])=>`<button class="fchip${k==='all'?' on':''}" data-cat="${k}">${l}<b>${k==='all'?projects.length:projects.filter(p=>p.cats.includes(k)).length}</b></button>`).join('');
 $('#suiteGrid').innerHTML=projects.map((p,i)=>`<article class="tool${p.theme?' '+p.theme:''} rv" data-detail="${i}" tabindex="0" data-cats="${p.cats.join(' ')}" style="transition-delay:${(i%4)*70}ms">
- <div class="top"><span class="ico">${p.ico}</span><span class="era">${p.theme?'SCMS':'GOLD ERA'}</span></div>
+ <div class="top"><span class="ico">${p.ico}</span><span class="era">${p.theme?'SCMS':'PROCGEL'}</span></div>
  <h3>${plain(p.title)}</h3><p>${p.short}</p>
  <div class="tags">${p.stack.slice(0,3).map(x=>`<span>${x}</span>`).join('')}</div>
  <div class="acts">${p.demo?`<a href="${p.demo}">Live demo ↗</a>`:''}<button data-detail="${i}">${p.demo?'Detail':'Detail &amp; demo'}</button></div>
