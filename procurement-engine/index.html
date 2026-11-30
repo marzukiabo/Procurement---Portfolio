@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Procurement Engine · Demo</title>
+<meta name="description" content="Demo with fictional data: PR to RFQ, quotation verification, bid board, approval matrix and sealed award.">
+<style>
+:root{--bg:#efeee6;--paper:#fffdf6;--ink:#1d2621;--muted:#6c766f;--line:#dfe3d6;--g:#1d6a49;--g2:#2f8f63;--g3:#dceee2;--cream:#f5ecd3;--amber:#c98a1b;--red:#b5524a;--glass:rgba(255,255,255,.68);--shadow:0 18px 44px rgba(29,60,44,.10);--ease:cubic-bezier(.3,1.35,.5,1)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:radial-gradient(circle at 10% -10%,rgba(47,143,99,.14),transparent 40%),radial-gradient(circle at 100% 100%,rgba(201,138,27,.10),transparent 40%),var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}
+body.calm *{animation:none!important;transition:none!important}
+button,input,select{font-family:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.num{font-family:Bahnschrift,"DIN Alternate","Roboto Condensed",Inter,sans-serif;font-variant-numeric:tabular-nums}
+.demoBar{display:flex;justify-content:space-between;gap:10px;padding:8px 16px;font-size:11.5px;font-weight:700;color:var(--muted);border-bottom:1px solid var(--line);background:var(--glass)}
+.demoBar a{color:var(--g2)}
+/* island */
+.islandWrap{position:sticky;top:10px;z-index:20;display:flex;justify-content:center;padding:10px 12px 0;pointer-events:none}
+.island{pointer-events:auto;display:flex;align-items:center;gap:12px;padding:8px 10px 8px 16px;border-radius:999px;background:#11241b;color:#dff5e8;box-shadow:0 16px 40px rgba(10,30,20,.35);transition:all .45s var(--ease);min-width:min(520px,calc(100vw - 24px));max-width:calc(100vw - 24px);cursor:pointer}
+.island .ttl{font-weight:900;font-size:13px;letter-spacing:.04em;white-space:nowrap}
+.island .cd{margin-left:auto;font-size:12px;color:#9fe0bb;white-space:nowrap;font-weight:700}
+.island kbd{font-size:10.5px;padding:3px 7px;border-radius:7px;background:rgba(255,255,255,.12);font-family:inherit;white-space:nowrap}
+.island .pulse{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px #4ade80;animation:blink 1.4s infinite;flex:0 0 auto}
+.panelI{position:fixed;left:50%;top:70px;transform:translateX(-50%) scale(.92);opacity:0;pointer-events:none;width:min(620px,calc(100vw - 24px));background:#11241b;color:#dff5e8;border-radius:26px;padding:14px;z-index:40;box-shadow:0 30px 70px rgba(5,20,12,.45);transition:all .35s var(--ease);max-height:calc(100vh - 90px);overflow:auto}
+.panelI.on{opacity:1;pointer-events:auto;transform:translateX(-50%)}
+.panelI input{width:100%;border:0;border-radius:14px;padding:13px 14px;background:rgba(255,255,255,.08);color:#fff;font-size:15px;outline:none}
+.panelI h5{margin:14px 6px 6px;font-size:10px;letter-spacing:.16em;color:#7fb89a}
+.menuG{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.menuG button,.res button{border:0;background:rgba(255,255,255,.05);border-radius:12px;padding:11px;text-align:left;font-size:12.5px;font-weight:700;color:#dff5e8}
+.menuG button:hover,.res button:hover,.menuG button.on{background:rgba(74,222,128,.18)}
+.res{display:grid;gap:6px}
+.res small{display:block;color:#8fb8a1;font-weight:500;margin-top:2px}
+.ans{padding:12px;border-radius:12px;background:rgba(251,191,36,.12);font-size:13px;line-height:1.5}
+.scrim{position:fixed;inset:0;z-index:30;background:rgba(10,20,15,.25);opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.wrap{width:min(1180px,calc(100% - 28px));margin:22px auto 50px}
+.view{display:none;animation:rise .4s ease}
+.view.on{display:block}
+.vh{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.vh h1{margin:0;font-size:clamp(24px,3vw,32px);letter-spacing:-.03em}
+.vh p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
+.sw{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--muted)}
+/* ticket card */
+.tk{position:relative;background:var(--glass);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);backdrop-filter:blur(10px);overflow:hidden}
+.tk .tb{padding:16px}
+.tk .tear{position:relative;padding:10px 16px;background:var(--cream);border-top:2px dashed #d9c99a;font-size:11px;font-weight:800;color:#7a5d17;display:flex;justify-content:space-between;gap:8px}
+.tk .tear:before,.tk .tear:after{content:"";position:absolute;top:-9px;width:16px;height:16px;border-radius:50%;background:var(--bg)}
+.tk .tear:before{left:-8px}.tk .tear:after{right:-8px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.kpi small{font-size:9.5px;font-weight:900;letter-spacing:.1em;color:var(--muted)}
+.kpi b{display:block;font-size:32px;margin-top:4px}
+.g{color:var(--g2)}.r{color:var(--red)}.a{color:var(--amber)}
+.grid2{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-top:14px}
+.sec{font-size:11px;font-weight:900;letter-spacing:.14em;color:var(--g);margin:0 0 12px}
+.chart{display:flex;align-items:flex-end;gap:12px;height:180px;padding-top:10px}
+.chart div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.chart i{display:block;width:100%;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,#5fb48a,#1d6a49);height:0;transition:height .9s var(--ease)}
+.chart span{font-size:11px;font-weight:800;color:var(--muted)}
+.chart b{font-size:11px}
+.stamp{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.12em;padding:5px 9px;border:2px solid currentColor;border-radius:8px;transform:rotate(-4deg);text-transform:uppercase;white-space:nowrap}
+.s-open{color:#2c6fb0}.s-draft{color:#8a8f88}.s-closed{color:#8a5f0e}.s-bids{color:#7b4bb0}.s-pend{color:var(--amber)}.s-aw{color:var(--g2)}.s-po{color:#1f5f8b}
+/* aging board */
+.board{display:grid;grid-template-columns:repeat(6,minmax(170px,1fr));gap:10px;overflow-x:auto;padding-bottom:6px}
+.col{background:rgba(255,255,255,.45);border:1px solid var(--line);border-radius:18px;padding:10px;min-height:200px}
+.col h4{margin:2px 4px 10px;font-size:10.5px;letter-spacing:.1em;display:flex;justify-content:space-between}
+.mini{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:8px;font-size:12px;transition:transform .2s}
+.mini:hover{transform:translateY(-3px)}
+.mini small{display:block;color:var(--muted);margin-top:3px}
+.mini .ag{float:right;font-weight:900;font-size:11px}
+/* buckets */
+.buckets{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}
+.bk{padding:14px;border-radius:16px;background:var(--paper);border:1px solid var(--line);cursor:pointer;transition:all .2s}
+.bk.on{background:var(--g);color:#fff;border-color:var(--g)}
+.bk small{font-size:10px;font-weight:900;letter-spacing:.1em;opacity:.75}
+.bk b{display:block;font-size:26px}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:720px}
+.tblW{overflow-x:auto}
+.tbl th{text-align:left;font-size:9.5px;letter-spacing:.12em;color:var(--muted);padding:10px 8px;border-bottom:1px solid var(--line)}
+.tbl td{padding:11px 8px;border-bottom:1px solid #e9ece3}
+.btn{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;font-weight:800;font-size:12.5px}
+.btn.p{background:linear-gradient(135deg,#2f8f63,#1d6a49);border-color:#1d6a49;color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+/* bid board */
+.rfqHead{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.bids{display:grid;gap:10px;position:relative}
+.bid{display:grid;grid-template-columns:42px 1.4fr repeat(4,1fr) 110px;gap:10px;align-items:center;padding:14px 16px;background:var(--paper);border:1px solid var(--line);border-radius:18px;position:relative}
+.bid .rk{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-weight:900;background:var(--cream)}
+.bid.best{border-color:#8fc9a8;background:linear-gradient(135deg,#f0f9f3,#fffdf6)}
+.bid.best .rk{background:var(--g2);color:#fff}
+.bid small{display:block;font-size:9.5px;font-weight:900;letter-spacing:.08em;color:var(--muted)}
+.bid .chk{font-size:11px;font-weight:800}
+.awd{position:absolute;right:120px;top:50%;font-size:22px;font-weight:900;color:var(--g2);border:3px solid var(--g2);padding:4px 12px;border-radius:10px;transform:translateY(-50%) rotate(-10deg) scale(2.2);opacity:0;pointer-events:none;letter-spacing:.1em;background:rgba(255,253,246,.85)}
+.awd.on{animation:stampIn .55s var(--ease) forwards}
+.appr{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.lvl{flex:1;min-width:150px;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--paper);font-size:12px}
+.lvl b{display:block;font-size:13px;margin-bottom:3px}
+.lvl.need{border-color:#e8c97f}
+.lvl.ok{border-color:#8fc9a8;background:#f0f9f3}
+.lvl.skip{opacity:.45}
+.seal{margin-top:14px;padding:14px;border-radius:16px;background:#11241b;color:#cdeedd;font-size:11.5px;line-height:1.7;word-break:break-all;display:none}
+.seal.on{display:block;animation:rise .4s ease}
+.seal b{color:#fbbf24}
+.matrix{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.verify{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.vf{display:flex;gap:8px;align-items:center;padding:10px;border-radius:12px;background:var(--paper);border:1px solid var(--line);font-size:12px;font-weight:700;cursor:pointer}
+.vf input{accent-color:var(--g2);width:16px;height:16px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#11241b;color:#dff5e8;border-radius:14px;padding:12px 16px;font-size:13px;z-index:60;box-shadow:0 14px 30px rgba(0,0,0,.25);animation:toastIn .4s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes blink{50%{opacity:.3}}
+@keyframes stampIn{0%{opacity:0;transform:translateY(-50%) rotate(-10deg) scale(2.2)}70%{opacity:1;transform:translateY(-50%) rotate(-10deg) scale(.92)}100%{opacity:1;transform:translateY(-50%) rotate(-10deg) scale(1)}}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,20px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:1fr}.bid{grid-template-columns:36px 1fr 1fr;row-gap:8px}.bid .hideM{display:none}.awd{right:16px}.rfqHead{grid-template-columns:1fr 1fr}.menuG{grid-template-columns:1fr 1fr}.matrix,.verify{grid-template-columns:1fr}}
+@media(max-width:600px){.kpis{grid-template-columns:1fr 1fr}.buckets{grid-template-columns:repeat(3,1fr)}.island kbd{display:none}.island{min-width:0}}
+</style>
+</head>
+<body>
+<div class="demoBar"><span>Demo · fictional data, nothing leaves this browser tab</span><a href="../index.html">← Portfolio</a></div>
+<div class="islandWrap"><div class="island" id="island" role="button" tabindex="0" aria-label="Open menu"><span class="pulse"></span><span class="ttl" id="iTtl">P-ENGINE · Dashboard</span><span class="cd num" id="iCd"></span><kbd>Ctrl K</kbd></div></div>
+<div class="scrim" id="scrim"></div>
+<div class="panelI" id="panelI" role="dialog" aria-label="Menu">
+ <input id="iq" placeholder="Menu, PR, RFQ, vendor… or ask Abo (e.g. “saving bulan ini”)">
+ <div id="iRes"></div>
+ <h5>MENU</h5><div class="menuG" id="menuG"></div>
+ <h5>TUGAS SAYA</h5><div class="res" id="iTask"></div>
+ <h5>SETTINGS</h5><label class="sw" style="color:#cdeedd;margin:0 6px"><input type="checkbox" id="calm"> Mode tenang (turn motion off)</label>
+</div>
+
+<main class="wrap">
+ <section class="view on" id="v-dash">
+  <div class="vh"><div><h1>Procurement dashboard</h1><p>From purchase request to awarded PO, with a seal on every award.</p></div></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="grid2">
+   <div class="tk"><div class="tb"><p class="sec">SAVING PER MONTH (RP JT) · VS AVERAGE QUOTE</p><div class="chart" id="chart"></div></div><div class="tear"><span>Saving = average quote − awarded price</span><span class="num" id="savTot"></span></div></div>
+   <div class="tk"><div class="tb"><p class="sec">FLOW</p><div id="flow"></div></div><div class="tear"><span>Approval by value</span><span>≤25jt · 25–100jt · &gt;100jt</span></div></div>
+  </div>
+ </section>
+
+ <section class="view" id="v-aging"><div class="vh"><div><h1>Aging board</h1><p>Every RFQ by stage, oldest on top.</p></div></div><div class="board" id="board"></div></section>
+
+ <section class="view" id="v-pr"><div class="vh"><div><h1>Outstanding PR</h1><p>Click an aging bucket to filter. Create an RFQ straight from a PR.</p></div></div>
+  <div class="buckets" id="buckets"></div>
+  <div class="tk"><div class="tb tblW"><table class="tbl"><thead><tr><th>PR</th><th>ITEM</th><th>QTY</th><th>SITE</th><th>AGE</th><th>STOCK</th><th></th></tr></thead><tbody id="prRows"></tbody></table></div></div>
+ </section>
+
+ <section class="view" id="v-bid"><div class="vh"><div><h1>Comparison &amp; award</h1><p>Verify quotations, rank bids, route approval by value, then seal the report.</p></div><label class="sw"><input type="checkbox" id="ppn" checked> PPN 11% recoverable (compare before tax)</label></div>
+  <div class="rfqHead" id="rfqHead"></div>
+  <div class="tk"><div class="tb"><p class="sec">1 · QUOTATION VERIFICATION (6 FIELDS)</p><div class="verify" id="verify"></div></div></div>
+  <div style="height:14px"></div>
+  <div class="tk"><div class="tb"><p class="sec" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span>2 · BID BOARD</span><button class="btn" id="shuffle">Simulate new quote</button></p><div class="bids" id="bids"></div></div></div>
+  <div style="height:14px"></div>
+  <div class="tk"><div class="tb"><p class="sec">3 · APPROVAL ROUTE &amp; AWARD</p><div class="appr" id="appr"></div><div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn p" id="award">Request award</button><button class="btn" id="approve" disabled>Approve next level</button><button class="btn" id="resetBid">Reset</button></div><div class="seal" id="seal"></div></div></div>
+ </section>
+
+ <section class="view" id="v-stock"><div class="vh"><div><h1>Stock</h1><p>Stock position against min level, with open PR so buyers do not double order.</p></div></div>
+  <div class="tk"><div class="tb tblW"><table class="tbl"><thead><tr><th>ITEM</th><th>WAREHOUSE</th><th>ON HAND</th><th>MIN</th><th>OPEN PR</th><th>STATUS</th></tr></thead><tbody id="stRows"></tbody></table></div></div>
+ </section>
+
+ <section class="view" id="v-vendor"><div class="vh"><div><h1>Vendor 360</h1><p>Win rate, response time and last prices per vendor.</p></div></div><div class="matrix" id="vgrid"></div></section>
+
+ <section class="view" id="v-recon"><div class="vh"><div><h1>PO reconcile</h1><p>Awarded RFQ vs the PO typed in the ERP. Differences are flagged, not silently fixed.</p></div></div>
+  <div class="tk"><div class="tb tblW"><table class="tbl"><thead><tr><th>RFQ</th><th>VENDOR</th><th>AWARDED</th><th>PO IN ERP</th><th>DIFF</th><th>STATUS</th></tr></thead><tbody id="rcRows"></tbody></table></div></div>
+ </section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let seed=4242;const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const pick=a=>a[Math.floor(rnd()*a.length)],ri=(a,b)=>a+Math.floor(rnd()*(b-a+1));
+const rp=n=>'Rp '+Math.round(n).toLocaleString('id-ID');
+const jt=n=>(n/1e6).toLocaleString('id-ID',{maximumFractionDigits:1})+' jt';
+const toast=t=>{const d=document.createElement('div');d.className='toast';d.innerHTML=t;document.body.append(d);setTimeout(()=>d.remove(),3200)};
+const vendors=['PT Contoh Supply','CV Demo Sparepart','PT Sampel Niaga','CV Fiktif Abadi','PT Uji Teknika','CV Mitra Contoh'];
+const itemsN=['Filter oli 1R-0750','Seal kit hydraulic','Bearing 6312-2RS','Hose 1/2" SAE100R2','V-belt B-62','Grease EP2 18kg','Bolt M16x60 8.8','Lampu LED 24V','Fuel filter 1R-0751','Wear plate 12mm'];
+const sites=['ATD','BRAM','CAP'];
+const ST=[['DRAFT','s-draft'],['OPEN','s-open'],['CLOSED','s-closed'],['OPEN_BIDS','s-bids'],['AWARD_PENDING','s-pend'],['AWARDED','s-aw']];
+
+/* navigation via island */
+const MENU=[['dash','📊 Dashboard'],['aging','🗂 Aging board'],['pr','📝 Outstanding PR'],['bid','⚖️ Comparison & award'],['stock','📦 Stock'],['vendor','🏷 Vendor 360'],['recon','🔁 PO reconcile']];
+$('#menuG').innerHTML=MENU.map(([v,l])=>`<button data-v="${v}">${l}</button>`).join('');
+function show(v){$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('#menuG button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('#iTtl').textContent='P-ENGINE · '+MENU.find(m=>m[0]===v)[1].slice(2).trim();closeI();window.scrollTo({top:0,behavior:'smooth'});if(v==='dash')drawChart()}
+$$('#menuG button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+const openI=()=>{$('#panelI').classList.add('on');$('#scrim').classList.add('on');setTimeout(()=>$('#iq').focus(),50)};
+const closeI=()=>{$('#panelI').classList.remove('on');$('#scrim').classList.remove('on');$('#iq').value='';$('#iRes').innerHTML=''};
+$('#island').onclick=openI;$('#island').onkeydown=e=>{if(e.key==='Enter')openI()};$('#scrim').onclick=closeI;
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'||e.key==='/'&&!e.target.matches('input')){e.preventDefault();openI()}if(e.key==='Escape')closeI()});
+$('#calm').onchange=e=>document.body.classList.toggle('calm',e.target.checked);
+
+/* data */
+const prs=Array.from({length:32},(_,i)=>({id:'PR-DEMO-'+(1200+i),item:pick(itemsN),qty:ri(2,40),site:pick(sites),age:Math.floor(Math.pow(rnd(),1.6)*80),stock:ri(0,30)}));
+const rfqs=Array.from({length:22},(_,i)=>({id:'RFQ-DEMO-0'+(400+i),item:pick(itemsN),st:ri(0,5),age:ri(0,16),val:ri(3,140)*1e6,v:pick(vendors)}));
+const months=['Jun','Jul','Agu','Sep','Okt','Nov'],sav=months.map(()=>ri(12,58));
+
+/* dashboard */
+function drawDash(){
+ const k=[['PR OUTSTANDING',prs.length,''],['RFQ ACTIVE',rfqs.filter(r=>r.st>0&&r.st<5).length,''],['WAITING VERIFY',ri(2,5),'a'],['WAITING APPROVAL',rfqs.filter(r=>r.st===4).length,'a'],['SAVING NOV',sav[5]+' jt','g']];
+ $('#kpis').innerHTML=k.map(([l,v,c],i)=>`<div class="tk kpi"><div class="tb"><small>${l}</small><b class="num ${c}">${v}</b></div></div>`).join('');
+ $('#savTot').textContent='6 mo: Rp '+sav.reduce((a,b)=>a+b,0)+' jt';
+ $('#flow').innerHTML=[['PR','Outstanding, aged'],['RFQ','Draft → open → closed'],['BIDS','Verify 6 fields'],['BOARD','Rank, snapshot'],['APPROVAL','By value matrix'],['SEAL','Frozen report → PO']].map(([a,b],i)=>`<div class="mini" style="display:flex;gap:10px;align-items:center;animation:rise .4s ${i*.07}s both"><span class="stamp ${ST[Math.min(i,5)][1]}" style="transform:none">${a}</span><span style="color:var(--muted)">${b}</span></div>`).join('');
+ drawChart();
+}
+function drawChart(){const m=Math.max(...sav);$('#chart').innerHTML=months.map((x,i)=>`<div><b class="num">${sav[i]}</b><i data-h="${sav[i]/m*130}"></i><span>${x}</span></div>`).join('');requestAnimationFrame(()=>requestAnimationFrame(()=>$$('#chart i').forEach(b=>b.style.height=b.dataset.h+'px')))}
+
+/* aging board */
+function drawBoard(){$('#board').innerHTML=ST.map(([n,c],k)=>{const l=rfqs.filter(r=>r.st===k).sort((a,b)=>b.age-a.age);return`<div class="col"><h4><span class="stamp ${c}" style="transform:none;font-size:9px">${n.replace('_',' ')}</span><span class="num">${l.length}</span></h4>${l.map(r=>`<div class="mini"><span class="ag num ${r.age>7?'r':''}">${r.age}d</span><b>${r.id}</b><small>${r.item}<br>${jt(r.val)}</small></div>`).join('')}</div>`}).join('')}
+
+/* outstanding PR */
+const B=[['0–7',0,7],['8–14',8,14],['15–30',15,30],['31–60',31,60],['>60',61,999]];let bsel=-1;
+function drawPR(){
+ $('#buckets').innerHTML=B.map(([l,a,b],i)=>`<div class="bk${bsel===i?' on':''}" data-b="${i}"><small>${l} HARI</small><b class="num ${i>=3&&bsel!==i?'r':''}">${prs.filter(p=>p.age>=a&&p.age<=b).length}</b></div>`).join('');
+ $$('.bk').forEach(e=>e.onclick=()=>{bsel=bsel==+e.dataset.b?-1:+e.dataset.b;drawPR()});
+ const l=prs.filter(p=>bsel<0||p.age>=B[bsel][1]&&p.age<=B[bsel][2]).sort((a,b)=>b.age-a.age);
+ $('#prRows').innerHTML=l.map(p=>`<tr><td><b>${p.id}</b></td><td>${p.item}</td><td class="num">${p.qty}</td><td>${p.site}</td><td class="num ${p.age>30?'r':''}">${p.age} d</td><td class="num">${p.stock>=p.qty?'<span class="g">cukup ('+p.stock+')</span>':p.stock}</td><td><button class="btn" data-rfq="${p.id}">+ RFQ</button></td></tr>`).join('');
+ $$('[data-rfq]').forEach(b=>b.onclick=()=>{const p=prs.find(x=>x.id===b.dataset.rfq);prs.splice(prs.indexOf(p),1);rfqs.unshift({id:'RFQ-DEMO-0'+ri(470,499),item:p.item,st:0,age:0,val:ri(3,90)*1e6,v:pick(vendors)});toast(`RFQ draft created from <b>${p.id}</b> · see Aging board`);drawPR();drawBoard();drawDash()});
+}
+
+/* bid board */
+const VF=['Vendor & date match','Item & spec match','Qty match','Price & currency','Delivery time','Payment terms'];
+let bids,verified,awarded,lvlDone;
+const RFQ={id:'RFQ-DEMO-0418',item:'Seal kit hydraulic · 12 set',closes:Date.now()+2*3600e3+17*60e3};
+function resetBid(){bids=vendors.slice(0,4).map(v=>({v,price:ri(38,62)*1e6+ri(0,9)*1e5,lead:ri(5,30),pay:pick(['30 hari','45 hari','COD']),ppn:rnd()<.8}));verified=VF.map(()=>false);awarded=false;lvlDone=0;$('#seal').classList.remove('on');drawBid()}
+const cmp=b=>$('#ppn').checked||!b.ppn?b.price:b.price*1.11;
+function drawBid(first){
+ const sorted=[...bids].sort((a,b)=>cmp(a)-cmp(b));const best=sorted[0];const avg=bids.reduce((a,b)=>a+cmp(b),0)/bids.length,hi=Math.max(...bids.map(cmp));
+ $('#rfqHead').innerHTML=[['RFQ',RFQ.id],['ITEM',RFQ.item],['SAVING VS AVG',jt(avg-cmp(best))],['SAVING VS HIGHEST',jt(hi-cmp(best))]].map(([l,v])=>`<div class="tk"><div class="tb"><small style="font-size:9.5px;font-weight:900;letter-spacing:.1em;color:var(--muted)">${l}</small><b class="num" style="display:block;margin-top:4px">${v}</b></div></div>`).join('');
+ $('#verify').innerHTML=VF.map((f,i)=>`<label class="vf"><input type="checkbox" data-vf="${i}" ${verified[i]?'checked':''}>${f}</label>`).join('');
+ $$('[data-vf]').forEach(c=>c.onchange=()=>{verified[+c.dataset.vf]=c.checked;drawAppr()});
+ /* FLIP reorder */
+ const box=$('#bids'),before={};$$('.bid').forEach(e=>before[e.dataset.v]=e.getBoundingClientRect().top);
+ box.innerHTML=sorted.map((b,i)=>`<div class="bid${i===0?' best':''}" data-v="${b.v}"><span class="rk num">${i+1}</span><div><b>${b.v}</b><small>${b.ppn?'PKP · PPN 11%':'Non-PKP'}</small></div><div><small>PRICE</small><b class="num">${jt(cmp(b))}</b></div><div class="hideM"><small>LEAD</small><b class="num">${b.lead} hari</b></div><div class="hideM"><small>PAYMENT</small><b>${b.pay}</b></div><div class="hideM"><small>VS BEST</small><b class="num ${i?'r':'g'}">${i?'+'+((cmp(b)/cmp(best)-1)*100).toFixed(1)+'%':'BEST'}</b></div><span class="chk ${i===0?'g':''}">${i===0?'✓ cheapest':''}</span>${i===0&&awarded?'<span class="awd on">AWARDED</span>':''}</div>`).join('');
+ $$('.bid').forEach(e=>{const b=before[e.dataset.v];if(b===undefined)return;const d=b-e.getBoundingClientRect().top;if(!d)return;e.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:600,easing:'cubic-bezier(.3,1.35,.5,1)'})});
+ drawAppr();
+}
+function levels(v){return[['Procurement Manager','all awards'],['Head of Operation','> Rp 25 jt'],['Director','> Rp 100 jt']].map((l,i)=>({n:l[0],d:l[1],need:i===0||(i===1&&v>25e6)||(i===2&&v>100e6)}))}
+function drawAppr(){
+ const best=[...bids].sort((a,b)=>cmp(a)-cmp(b))[0];const v=cmp(best);const L=levels(v);const needN=L.filter(l=>l.need).length;
+ $('#appr').innerHTML=L.map((l,i)=>`<div class="lvl ${!l.need?'skip':i<lvlDone?'ok':awarded?'need':''}"><b>${i<lvlDone?'✓ ':''}${l.n}</b>${l.d}<br><small>${!l.need?'not needed for '+jt(v):i<lvlDone?'approved':'pending'}</small></div>`).join('')+(v<=25e6?'<div class="lvl ok"><b>⚡ Fast track</b>≤ Rp 25 jt, one approver</div>':'');
+ const allV=verified.every(Boolean);
+ $('#award').disabled=awarded||!allV;$('#award').textContent=allV?'Request award':'Verify all 6 fields first';
+ $('#approve').disabled=!awarded||lvlDone>=needN;
+}
+$('#ppn').onchange=()=>drawBid();
+$('#shuffle').onclick=()=>{const b=pick(bids);b.price=Math.max(30e6,b.price-ri(3,12)*1e6);toast(`<b>${b.v}</b> revised quote to ${jt(cmp(b))}`);drawBid()};
+$('#award').onclick=()=>{awarded=true;lvlDone=0;toast('Award requested · snapshot of the bid board taken');drawBid()};
+$('#approve').onclick=async()=>{lvlDone++;const best=[...bids].sort((a,b)=>cmp(a)-cmp(b))[0];const need=levels(cmp(best)).filter(l=>l.need).length;drawAppr();
+ if(lvlDone>=need){toast('✅ All levels approved · report sealed');const txt=JSON.stringify({rfq:RFQ.id,v:best.v,p:cmp(best),t:Date.now()});let h='demo';try{const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(txt));h=[...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){}
+ $('#seal').innerHTML=`<b>SEGEL · FROZEN AWARD REPORT</b><br>${RFQ.id} → ${best.v} · ${rp(cmp(best))}<br>hash ${h}<br>prev ${'0'.repeat(8)}…${h.slice(-8)} · any later edit breaks the chain<br>Next: PO is created in the ERP, then matched in PO reconcile.`;$('#seal').classList.add('on')}else toast('Approved · forwarded to next level')};
+$('#resetBid').onclick=resetBid;
+
+/* stock, vendor, reconcile */
+function drawRest(){
+ $('#stRows').innerHTML=itemsN.map(n=>{const oh=ri(0,60),mn=ri(8,25),op=prs.filter(p=>p.item===n).reduce((a,b)=>a+b.qty,0);const s=oh<mn?(op?'<span class="stamp s-pend">PR OPEN</span>':'<span class="stamp" style="color:var(--red)">BELOW MIN</span>'):'<span class="stamp s-aw">OK</span>';return`<tr><td><b>${n}</b></td><td>${pick(['WH Palembang','WH Site ATD','WH Site CAP'])}</td><td class="num ${oh<mn?'r':''}">${oh}</td><td class="num">${mn}</td><td class="num">${op||'—'}</td><td>${s}</td></tr>`}).join('');
+ $('#vgrid').innerHTML=vendors.map(v=>{const q=ri(8,40),w=ri(2,q);return`<div class="tk"><div class="tb"><b>${v}</b><p style="margin:8px 0 0;font-size:12.5px;color:var(--muted);line-height:1.7">Quotes <b class="num">${q}</b> · Won <b class="num g">${w}</b> (${Math.round(w/q*100)}%)<br>Avg response <b class="num">${ri(1,4)} hari</b> · On-time <b class="num">${ri(70,98)}%</b></p></div><div class="tear"><span>Last price</span><span class="num">${jt(ri(5,80)*1e6)}</span></div></div>`}).join('');
+ $('#rcRows').innerHTML=rfqs.filter(r=>r.st===5).concat(rfqs.slice(0,3)).slice(0,7).map(r=>{const po=rnd()<.7?r.val:r.val+ri(-3,3)*1e5;const d=po-r.val;return`<tr><td><b>${r.id}</b></td><td>${r.v}</td><td class="num">${rp(r.val)}</td><td class="num">${rp(po)}</td><td class="num ${d?'r':'g'}">${d?rp(d):'0'}</td><td>${d?'<span class="stamp" style="color:var(--red)">CHECK</span>':'<span class="stamp s-aw">MATCH</span>'}</td></tr>`}).join('');
+}
+
+/* island: countdown + tasks + Tanya Abo */
+setInterval(()=>{const s=Math.max(0,Math.floor((RFQ.closes-Date.now())/1000));$('#iCd').textContent=`${RFQ.id} closes ${String(Math.floor(s/3600)).padStart(2,'0')}:${String(Math.floor(s%3600/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`},1000);
+$('#iTask').innerHTML=[['bid','Verify 2 quotations · '+RFQ.id,'6-field check before award'],['pr',prs.filter(p=>p.age>30).length+' PR older than 30 days','Create RFQ or close'],['recon','PO reconcile has differences','Match with the ERP PO']].map(([v,a,b])=>`<button data-go="${v}">${a}<small>${b}</small></button>`).join('');
+$$('#iTask [data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+const ASK=[[/saving|hemat/,()=>`Saving bulan ini Rp ${sav[5]} jt; 6 bulan Rp ${sav.reduce((a,b)=>a+b,0)} jt.`,'dash'],[/approv|setuju/,()=>`${rfqs.filter(r=>r.st===4).length} RFQ menunggu approval. Matrix: ≤25jt PM, 25–100jt + Head of Operation, >100jt + Director.`,'bid'],[/pr|outstanding/,()=>`${prs.length} PR outstanding, ${prs.filter(p=>p.age>30).length} di atas 30 hari.`,'pr'],[/stok|stock/,()=>'Stock dicek terhadap min level dan PR yang masih open.','stock'],[/vendor/,()=>'Vendor 360: win rate, response time, harga terakhir.','vendor']];
+$('#iq').oninput=e=>{const q=e.target.value.toLowerCase().trim();if(!q){$('#iRes').innerHTML='';return}
+ const a=ASK.find(x=>x[0].test(q));const hits=[...MENU.filter(m=>m[1].toLowerCase().includes(q)).map(m=>`<button data-go="${m[0]}">${m[1]}<small>Menu</small></button>`),...prs.filter(p=>p.id.toLowerCase().includes(q)||p.item.toLowerCase().includes(q)).slice(0,3).map(p=>`<button data-go="pr">${p.id}<small>${p.item} · ${p.age} hari</small></button>`),...rfqs.filter(r=>r.id.toLowerCase().includes(q)).slice(0,3).map(r=>`<button data-go="aging">${r.id}<small>${ST[r.st][0]} · ${r.item}</small></button>`)];
+ $('#iRes').innerHTML=(a?`<h5>TANYA ABO</h5><div class="ans">🐶 ${a[1]()} <button class="btn" style="margin-left:6px;padding:5px 9px" data-go="${a[2]}">Buka</button></div>`:'')+(hits.length?`<h5>HASIL</h5><div class="res">${hits.join('')}</div>`:'');
+ $$('#iRes [data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go))};
+
+drawDash();drawBoard();drawPR();resetBid();drawRest();
+if(location.hash==='#stock')show('stock');
+setTimeout(()=>toast('Tip: click the black island at the top, or press Ctrl K'),1200);
+</script>
+</body>
+</html>

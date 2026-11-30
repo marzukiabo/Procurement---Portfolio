@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Procurement Control Center — Portfolio</title>
+<title>Marzuki · Procurement Tool Suite</title>
 <meta name="description" content="Portfolio of procurement systems, supply chain monitoring and automation projects built by Marzuki.">
 <style>
 :root{--bg:#f4f0e6;--paper:#fffdf8;--ink:#29261f;--muted:#827b6d;--gold:#c59a3a;--gold2:#ead49a;--line:#e8dfcb;--green:#27845e;--red:#b74642;--shadow:0 24px 60px rgba(71,57,28,.10)}
@@ -190,6 +190,57 @@ section{padding:60px 0}
 .theme-green.pcard{border-color:rgba(47,143,99,.25)}
 .theme-green .mock{border-color:rgba(47,143,99,.25)}
 
+/* HERO STATS + TICKER */
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.stat{padding:14px 18px;border-radius:18px;background:rgba(255,255,255,.62);border:1px solid var(--line);min-width:140px}
+.stat b{display:block;font-size:34px;letter-spacing:-.04em;font-family:Bahnschrift,"DIN Alternate",Inter,sans-serif;font-variant-numeric:tabular-nums}
+.stat span{font-size:11px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.stat.g b{color:#1d6a49}.stat.y b{color:#a77e26}
+.ticker{margin-top:34px;overflow:hidden;border-block:1px solid var(--line);padding:12px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ticker div{display:flex;gap:34px;width:max-content;animation:tick 38s linear infinite;font-weight:900;font-size:13px;letter-spacing:.06em;color:#6f685b}
+.ticker span:before{content:"◆";margin-right:12px;color:var(--gold)}
+.ticker span.gr:before{color:#2f8f63}
+.ticker:hover div{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* SUITE LAUNCHER */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.fchip{border:1px solid var(--line);background:rgba(255,255,255,.7);border-radius:999px;padding:9px 14px;font-size:12px;font-weight:850;cursor:pointer;transition:all .2s}
+.fchip b{margin-left:6px;opacity:.55;font-weight:900}
+.fchip:hover{border-color:#c49b43}
+.fchip.on{background:#29261f;color:#fff;border-color:#29261f}
+.suite{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px}
+.tool{position:relative;display:flex;flex-direction:column;padding:20px;border-radius:24px;background:rgba(255,255,255,.72);border:1px solid var(--line);box-shadow:0 10px 30px rgba(71,57,28,.06);transition:transform .35s cubic-bezier(.3,1.35,.5,1),box-shadow .3s,border-color .3s;overflow:hidden;min-height:250px}
+.tool:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#e8c76e,#b98928)}
+.tool.green:before{background:linear-gradient(90deg,#5fb48a,#1d6a49)}
+.tool:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(71,57,28,.14);border-color:#d7b866}
+.tool.green:hover{border-color:#8fc9a8}
+.tool .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tool .ico{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:22px;background:linear-gradient(145deg,#fffdf8,#f2e3b8);transition:transform .4s cubic-bezier(.3,1.35,.5,1)}
+.tool.green .ico{background:linear-gradient(145deg,#fbfdf8,#d3ecdc)}
+.tool:hover .ico{transform:rotate(-8deg) scale(1.08)}
+.era{font-size:9.5px;font-weight:900;letter-spacing:.12em;padding:5px 9px;border-radius:999px;background:#f7edce;color:#8d6b20}
+.tool.green .era{background:#def2e8;color:#1d6a49}
+.tool h3{font-size:19px;letter-spacing:-.03em;margin:16px 0 6px}
+.tool p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.6;flex:1}
+.tool .tags{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.tool .tags span{font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:8px;background:#f3eee2;color:#6f685b}
+.tool .acts{display:flex;gap:8px}
+.tool .acts a,.tool .acts button{flex:1;text-align:center;padding:10px;border-radius:12px;font-size:12px;font-weight:850;border:1px solid var(--line);background:#fff;cursor:pointer}
+.tool .acts a{background:linear-gradient(135deg,#e8c76e,#b98928);color:#fff;border-color:#c49b43}
+.tool.green .acts a{background:linear-gradient(135deg,#2f8f63,#1d6a49);border-color:#1d6a49}
+.tool .no{position:absolute;right:16px;bottom:-14px;font-size:84px;font-weight:950;letter-spacing:-.06em;color:rgba(41,38,31,.04);pointer-events:none}
+.tool.out{display:none}
+.tool.pop{animation:pop .45s cubic-bezier(.3,1.35,.5,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+.suiteNote{margin-top:16px;font-size:12.5px;color:var(--muted)}
+
+/* SCROLL REVEAL */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.8,.24,1)}
+.rv.in{opacity:1;transform:none}
+.tool.rv.in{transition:opacity .7s ease,transform .35s cubic-bezier(.3,1.35,.5,1),box-shadow .3s,border-color .3s}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.ticker div,.tool.pop{animation:none}.tool,.tool .ico{transition:none}}
+
 /* FOOTER */
 .footer{padding:30px 0 44px}
 .footerLine{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:22px;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:12px}
@@ -232,9 +283,9 @@ section{padding:60px 0}
 <body>
 
 <nav class="nav"><div class="wrap navin">
-<a class="brand" href="#top">PROCUREMENT <span>CONTROL CENTER</span></a>
+<a class="brand" href="#top">MARZUKI <span>TOOL SUITE</span></a>
 <div class="navlinks">
-<a href="#projects">Projects</a><a href="#role">My Role</a><a href="#contact">Contact</a>
+<a href="#suite">Tool Suite</a><a href="#projects">Projects</a><a href="#role">My Role</a><a href="#contact">Contact</a>
 </div>
 </div></nav>
 
@@ -243,22 +294,40 @@ section{padding:60px 0}
 <!-- HERO -->
 <section class="hero"><div class="wrap">
 <span class="eyebrow">Portfolio · Procurement &amp; Supply Chain Systems</span>
-<h1>Procurement work, turned into <em>systems that run.</em></h1>
-<p>Monitoring tools, supply chain workflows, and automation built from daily procurement, expediting, and logistics operations. All data shown on this page is fictional.</p>
+<h1>Not one tool. <em>A whole suite</em> for procurement that runs.</h1>
+<p>Monitoring, procurement, expediting, repair logistics and automation, each built from daily operations and used by real teams. Every demo here runs in your browser with fictional data.</p>
+<div class="stats">
+<div class="stat"><b data-to="7">0</b><span>Tools built</span></div>
+<div class="stat g"><b data-to="6">0</b><span>Interactive demos</span></div>
+<div class="stat y"><b data-to="2">0</b><span>Systems · Gold &amp; Green</span></div>
+<div class="stat"><b data-to="12">0</b><span>Stage repair flow</span></div>
+</div>
 <div class="heroFoot">
 <div class="creator">
 <span class="creatorMark">M</span>
 <div><strong>Created &amp; Developed by Marzuki</strong><br><span>Procurement, Supply Chain &amp; Expediting Professional</span></div>
 </div>
-<a class="btn primary" href="#projects">View Projects →</a>
+<a class="btn primary" href="#suite">Explore the suite →</a>
 </div>
+<div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
+</div></section>
+
+<!-- SUITE LAUNCHER -->
+<section id="suite" style="padding-top:30px"><div class="wrap">
+<div class="sectionHead rv">
+<h2>Tool Suite</h2>
+<p>Pick a category. Each card opens a live demo or the full write-up of how it works.</p>
+</div>
+<div class="filters rv" id="filters"></div>
+<div class="suite" id="suiteGrid"></div>
+<p class="suiteNote rv">◆ Gold = earlier procurement tools · ◆ Green = SCMS, the supply chain management system built after.</p>
 </div></section>
 
 <!-- PROJECTS CAROUSEL -->
 <section id="projects"><div class="wrap">
-<div class="sectionHead">
-<h2>Projects</h2>
-<p>Swipe or use the arrows. Open <b>Detail</b> for the full workflow, features, and interactive demo.</p>
+<div class="sectionHead rv">
+<h2>Project deep dives</h2>
+<p>One tool per slide. Swipe, use the arrows or the tabs. <b>Detail</b> shows the workflow and features.</p>
 </div>
 
 <div class="ptabs" id="ptabs" role="tablist"></div>
@@ -278,7 +347,7 @@ section{padding:60px 0}
 
 <!-- ROLE -->
 <section id="role"><div class="wrap">
-<div class="sectionHead">
+<div class="sectionHead rv">
 <h2>My Role</h2>
 <p>End-to-end ownership: from understanding the operational problem to delivering a tool the team actually uses.</p>
 </div>
@@ -296,7 +365,7 @@ section{padding:60px 0}
 </div>
 
 <footer class="footer" id="contact"><div class="wrap footerLine">
-<span><strong>Created &amp; Developed by Marzuki</strong> · Procurement Control Center</span>
+<span><strong>Created &amp; Developed by Marzuki</strong> · Procurement &amp; SCM Tool Suite</span>
 <span>© 2026 Marzuki · All data shown is fictional / sanitized.</span>
 </div></footer>
 
@@ -317,7 +386,7 @@ const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&q
    ========================================================= */
 const projects=[
 {
- id:'pcc', tab:'CONTROL CENTER', label:'Project 01 · Procurement Monitoring',
+ id:'pcc', ico:'📊', cats:['gel','mon','proc'], short:'PO, invoice, payment and purchase history in one control center.', tab:'CONTROL CENTER', label:'Project 01 · Procurement Monitoring',
  title:'Procurement <span>Control Center</span>',
  lead:'One control center for PO, invoice, payment, buyer, and purchase-history monitoring, replacing scattered operational spreadsheets.',
  points:['Invoice control &amp; payment status in one view','Searchable purchase history by PO, item, vendor, site','Buyer monitoring with role-based access'],
@@ -361,7 +430,7 @@ const projects=[
  init:()=>initPcc()
 },
 {
- id:'erp', tab:'MINI ERP SUPPLY CHAIN', label:'Project 02 · Supply Chain &amp; Expediting',
+ id:'erp', ico:'🚚', cats:['gel','log','mon'], short:'Track every material request from MR to goods confirmed at site.', tab:'MINI ERP SUPPLY CHAIN', label:'Project 02 · Supply Chain &amp; Expediting',
  title:'Mini ERP <span>Supply Chain</span>',
  lead:'End-to-end tracking from material request to goods received at site, connecting warehouse, procurement, and site admin in one flow.',
  points:['MR → PR → PO → Receiving → Delivery → Site confirmation','Timestamped audit trail for every handover','Integrated with the accounting system via API'],
@@ -405,7 +474,7 @@ const projects=[
  init:()=>initErp()
 },
 {
- id:'auto', tab:'AUTO SORTIR', label:'Project 03 · Procurement Automation',
+ id:'auto', ico:'⚙️', cats:['gel','auto'], short:'Drop a raw Excel PO export, get a formatted monitoring file. Desktop .exe.', tab:'AUTO SORTIR', label:'Project 03 · Procurement Automation',
  title:'Auto <span>Sortir</span>',
  lead:'A Windows desktop tool that turns raw Excel PO exports into a standardized monitoring file, automatically.',
  points:['Drag &amp; drop Excel, processed in one click','Automatic ETA, date formatting, buyer normalization','Packaged as a standalone .exe'],
@@ -439,7 +508,7 @@ const projects=[
   <div class="note"><span class="num">BUSINESS IMPACT</span><p>Turns a repetitive Excel preparation process into a controlled desktop workflow, standardizing monitoring output while reducing manual transformation steps.</p></div>`
 },
 {
- id:'scm', theme:'green', demo:'expeditor/index.html', tab:'SCM EXPEDITOR', label:'Project 04 · Expediting Control',
+ id:'scm', ico:'⏱', cats:['scms','log','mon','auto'], short:'Open order aging per buyer, follow-up lists and vendor ETA links.', theme:'green', demo:'expeditor/index.html', tab:'SCM EXPEDITOR', label:'Project 04 · Expediting Control',
  title:'SCM <span>Expeditor System</span>',
  lead:'Outstanding open order control for expeditors: automatic ERP sync, aging per buyer and site, follow-up lists, and vendor links to confirm ETA.',
  points:['ERP sync 6x a day into a shared sheet, no manual copy-paste','Overdue vs on-progress per buyer, one click to the PO list','Vendor link (valid 2 days) for ETA and courier, status updates itself'],
@@ -472,8 +541,132 @@ const projects=[
   ])}</div>
   <div class="block"><h4>Technology Stack</h4><div class="tech">${chips(['Google Sheets','Google Apps Script','HTML5','CSS3','JavaScript','Excel export'])}</div></div>
   <div class="note"><span class="num">PORTFOLIO NOTE</span><p>The live demo runs entirely in your browser with generated data. The production spreadsheet, endpoints, keys and data pipeline are private.</p></div>`
+},
+{
+ id:'room', ico:'🛰', cats:['scms','mon'], short:'SCMS home with module launcher, plus a live Control Room wall for logistics.', theme:'green', demo:'scms-control-room/index.html', tab:'SCMS CONTROL ROOM', label:'Project 05 · SCMS Home &amp; Control Room',
+ title:'SCMS <span>Control Room</span>',
+ lead:'The front door of SCMS: one home screen that launches every module, and a big-screen Control Room that shows what needs action right now.',
+ points:['Module launcher for Procurement and Logistics, with a combined notification bell','Control Room counters: over target, new orders, waiting quotation, waiting PO, PO overdue','Live feed that refreshes itself, with an "Action now" list sorted oldest first'],
+ stack:['Web App','HTML / CSS / JS','Realtime refresh','Light &amp; dark mode'],
+ status:['live','Live Demo · Dummy Data'],
+ visual:`<div class="mock"><div class="mockbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div><div class="screen" style="background:linear-gradient(145deg,#12261c,#0b1a12);color:#dff5e8">
+  <div class="miniTitle">Control Room · LIVE</div>
+  <div class="miniGrid"><div class="miniCard" style="background:#173226;border-color:#24503a"><small style="color:#8fc9a8">OVER TARGET</small><strong style="color:#ff8f86">9</strong></div><div class="miniCard" style="background:#173226;border-color:#24503a"><small style="color:#8fc9a8">WAIT QUOTE</small><strong style="color:#fbbf24">14</strong></div><div class="miniCard" style="background:#173226;border-color:#24503a"><small style="color:#8fc9a8">WAIT PO</small><strong style="color:#4ade80">6</strong></div></div>
+  <div class="siteRow" style="background:#173226;border-color:#24503a"><span>WIP-DEMO-031 · Vendor repair</span>${badge('red','23 HARI')}</div>
+  <div class="siteRow" style="background:#173226;border-color:#24503a"><span>Feed · Quotation received</span>${badge('green','BARU')}</div>
+ </div></div>`,
+ detail:()=>`
+  <span class="eyebrow">Project 05 · SCMS Home &amp; Control Room</span>
+  <h2>SCMS <span>Control Room</span></h2>
+  <p class="lead">SCMS is the supply chain management system built after the gold-era tools. This page is its home: every module in one place, and a Control Room mode made for a TV on the logistics office wall.</p>
+  <div class="cardFoot" style="margin:18px 0 0"><a class="btn primary" href="scms-control-room/index.html">Open Live Demo →</a><a class="btn" href="scms-control-room/index.html#room">Open Control Room →</a></div>
+  <div class="block two">
+   <div class="box"><h3>The challenge</h3><ul><li>Each module had its own page and its own alerts.</li><li>Supervisors had to open four screens to see what was late.</li><li>No shared "what do we act on now" list for the team.</li></ul></div>
+   <div class="box"><h3>The solution</h3><ul><li>One home with module cards and one bell for all modules.</li><li>A Control Room screen with five counters that flash when they change.</li><li>An oldest-first action list and an 11-stage pipeline view.</li></ul></div>
+  </div>
+  <div class="block"><h4>Key Features</h4>${feats([
+   ['Module Launcher','Procurement and Logistics modules grouped on one home, new modules flagged as new.'],
+   ['Combined Bell','Notifications from WIP, Procurement and Expeditor in one panel, tagged per module.'],
+   ['Control Room Counters','Over target, new orders, waiting quotation, waiting PO and PO overdue.'],
+   ['Action Now','The oldest open items first, so the team works the real backlog.'],
+   ['Live Feed','Refreshes on a countdown; new events slide in and are marked as new.'],
+   ['Wall Mode','Fullscreen, clock, offline state, plus a light/dark lamp switch on the home page.']
+  ])}</div>
+  <div class="block"><h4>Technology</h4><div class="tech">${chips(['HTML5','CSS3','JavaScript','Intersection Observer','Fullscreen API','Responsive'])}</div></div>`
+},
+{
+ id:'wip', ico:'🔧', cats:['scms','log'], short:'12-stage outside repair flow: warehouse, procurement, vendor and planner in one timeline.', theme:'green', demo:'wip-repair/index.html', tab:'WIP OUTSIDE REPAIR', label:'Project 06 · Repair Logistics',
+ title:'WIP <span>Outside Repair</span>',
+ lead:'Components sent to outside vendors for repair are tracked through 12 stages, each with an owner, a target in days and one clear next action.',
+ points:['12 stages from warehouse request to repaired part back in stock','Normal, warning (75% of target) and overdue flags per item','Vendor link: the vendor checks the item, sends a quotation and failure report'],
+ stack:['Web App','Role-based Access','Vendor Link','Timeline'],
+ status:['live','Live Demo · Dummy Data'],
+ visual:`<div class="mock"><div class="mockbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div><div class="screen">
+  <div class="miniTitle">WIP · 12 stages</div>
+  <div class="flowMini"><div class="on">REQ</div><div class="on">SHIP</div><div class="on">CHECK</div><div class="on">QUOTE</div><div>DECIDE</div><div>BACK</div></div>
+  <div class="rowLine"><span>Aging vs target</span><span>9 / 12 d</span></div><div class="bar"><i style="width:75%"></i></div>
+  <div class="siteRow"><span>WIP-DEMO-014 · Hydraulic pump</span>${badge('gold','WARNING')}</div>
+  <div class="siteRow"><span>WIP-DEMO-022 · Starter motor</span>${badge('red','OVERDUE')}</div>
+ </div></div>`,
+ detail:()=>`
+  <span class="eyebrow">Project 06 · Repair Logistics</span>
+  <h2>WIP <span>Outside Repair</span></h2>
+  <p class="lead">Broken components that go to an outside workshop used to disappear between email threads. This module gives every item one timeline and one owner at a time.</p>
+  <div class="cardFoot" style="margin:18px 0 0"><a class="btn primary" href="wip-repair/index.html">Open Live Demo →</a></div>
+  <div class="block"><h4>How it flows</h4>${flow([['REQUEST','Warehouse'],['VENDOR','Procurement assigns'],['CHECK','Vendor link'],['DECISION','Repair or scrap'],['REPAIR','Vendor works'],['BACK','Received &amp; stocked']])}</div>
+  <div class="block two">
+   <div class="box"><h3>The challenge</h3><ul><li>No one knew which stage an item was in, or who held it.</li><li>Repair quotations and failure reports came back by email.</li><li>Items stayed at vendors for months without a flag.</li></ul></div>
+   <div class="box"><h3>The solution</h3><ul><li>12 stages, each with owner, target days and next action.</li><li>A vendor link for item check, quotation and failure report.</li><li>Warning at 75% of target, overdue after, shown per item.</li></ul></div>
+  </div>
+  <div class="block"><h4>Key Features</h4>${feats([
+   ['Stage Strip','Click a stage on the dashboard to see exactly the items in it.'],
+   ['Tugas Saya','Each role (warehouse, procurement, logistics, planner) sees only its own next actions.'],
+   ['Next Action Card','One button per decision: confirm, assign vendor, continue, scrap, mark done.'],
+   ['Vendor Link','Three steps for the vendor: check item, quotation, failure analysis report.'],
+   ['Aging vs Target','Bars with a target marker per stage, so delays are obvious.'],
+   ['Full Timeline','Every handover stored with date, plus files and history per item.']
+  ])}</div>
+  <div class="block"><h4>Technology</h4><div class="tech">${chips(['HTML5','CSS3','JavaScript','Role-based views','Vendor portal','Web Audio'])}</div></div>`
+},
+{
+ id:'pe', ico:'⚖️', cats:['scms','proc'], short:'PR to RFQ, quotation check, bid board, approval by value and a sealed award.', theme:'green', demo:'procurement-engine/index.html', tab:'PROCUREMENT ENGINE', label:'Project 07 · Sourcing &amp; Award',
+ title:'Procurement <span>Engine</span>',
+ lead:'The sourcing core of SCMS: outstanding PR becomes an RFQ, quotations are verified, bids are ranked, and the award is approved by value and sealed.',
+ points:['Outstanding PR in aging buckets, one click to an RFQ draft','Quotation check on 6 fields before any award','Approval matrix by value, then a sealed report with a hash'],
+ stack:['Web App','Approval Matrix','Audit Seal','ERP reconcile'],
+ status:['live','Live Demo · Dummy Data'],
+ visual:`<div class="mock"><div class="mockbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div><div class="screen">
+  <div class="miniTitle">RFQ-DEMO-0418 · Bid board</div>
+  <div class="siteRow"><span>1 · PT Contoh Supply</span><b class="green">41,2 jt</b></div>
+  <div class="siteRow"><span>2 · CV Demo Sparepart</span><span>+6,8%</span></div>
+  <div class="siteRow"><span>3 · PT Sampel Niaga</span><span>+12,1%</span></div>
+  <div class="rowLine"><span>Approval route</span><span>PM → Head of Ops</span></div><div class="bar"><i style="width:50%"></i></div>
+  <div class="siteRow"><span>Award report</span>${badge('green','SEALED')}</div>
+ </div></div>`,
+ detail:()=>`
+  <span class="eyebrow">Project 07 · Sourcing &amp; Award</span>
+  <h2>Procurement <span>Engine</span></h2>
+  <p class="lead">Every purchase above a quick buy goes through the same path, with the same checks, and leaves a report nobody can quietly edit afterwards.</p>
+  <div class="cardFoot" style="margin:18px 0 0"><a class="btn primary" href="procurement-engine/index.html">Open Live Demo →</a></div>
+  <div class="block"><h4>How it flows</h4>${flow([['PR','Outstanding, aged'],['RFQ','Draft → open'],['VERIFY','6 fields'],['BID BOARD','Rank &amp; saving'],['APPROVAL','By value'],['SEAL','Report → PO']])}</div>
+  <div class="block two">
+   <div class="box"><h3>The challenge</h3><ul><li>Quotation comparisons were rebuilt by hand in each spreadsheet.</li><li>Approval level depended on who remembered the rules.</li><li>Award reports could be changed after the fact.</li></ul></div>
+   <div class="box"><h3>The solution</h3><ul><li>A bid board that ranks bids live and shows saving vs average and highest.</li><li>Approval route set by value: ≤25 jt, 25–100 jt, &gt;100 jt.</li><li>Segregation of duties, then a sealed report with a hash chain.</li></ul></div>
+  </div>
+  <div class="block"><h4>Key Features</h4>${feats([
+   ['Outstanding PR','Aging buckets 0–7, 8–14, 15–30, 31–60 and over 60 days, with stock shown next to each PR.'],
+   ['Aging Board','Every RFQ by stage, oldest on top.'],
+   ['Quotation Check','Six fields verified before a bid can count.'],
+   ['Bid Board','Cheapest first, re-ranks live when a vendor revises; tax toggle for fair comparison.'],
+   ['Approval &amp; Seal','Route by value with a fast track for small buys; the final report is sealed.'],
+   ['Command Island','Ctrl K opens menu, tasks and a quick "ask" search; RFQ closing countdown always visible.']
+  ])}</div>
+  <div class="block"><h4>Technology</h4><div class="tech">${chips(['HTML5','CSS3','JavaScript','Web Crypto (SHA-256)','FLIP animation','Keyboard shortcuts'])}</div></div>`
 }
 ];
+
+/* =========================================================
+   SUITE LAUNCHER + TICKER + COUNTERS + REVEAL
+   ========================================================= */
+const CATS=[['all','All tools'],['scms','SCMS (green)'],['gel','Earlier tools (gold)'],['proc','Procurement'],['log','Logistics'],['mon','Monitoring'],['auto','Automation']];
+const plain=h=>h.replace(/<[^>]+>/g,'');
+$('#filters').innerHTML=CATS.map(([k,l])=>`<button class="fchip${k==='all'?' on':''}" data-cat="${k}">${l}<b>${k==='all'?projects.length:projects.filter(p=>p.cats.includes(k)).length}</b></button>`).join('');
+$('#suiteGrid').innerHTML=projects.map((p,i)=>`<article class="tool${p.theme?' '+p.theme:''} rv" data-cats="${p.cats.join(' ')}" style="transition-delay:${(i%4)*70}ms">
+ <div class="top"><span class="ico">${p.ico}</span><span class="era">${p.theme?'SCMS':'GOLD ERA'}</span></div>
+ <h3>${plain(p.title)}</h3><p>${p.short}</p>
+ <div class="tags">${p.stack.slice(0,3).map(x=>`<span>${x}</span>`).join('')}</div>
+ <div class="acts">${p.demo?`<a href="${p.demo}">Live demo ↗</a>`:''}<button data-detail="${i}">${p.demo?'Detail':'Detail &amp; demo'}</button></div>
+ <span class="no">${pad(i)}</span>
+</article>`).join('');
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;
+ document.querySelectorAll('.fchip').forEach(x=>x.classList.toggle('on',x===b));
+ let n=0;document.querySelectorAll('.tool').forEach(t=>{const ok=b.dataset.cat==='all'||t.dataset.cats.split(' ').includes(b.dataset.cat);t.classList.toggle('out',!ok);t.classList.remove('pop');if(ok){void t.offsetWidth;t.style.animationDelay=(n++*60)+'ms';t.classList.add('pop')}})});
+const tk=projects.map(p=>`<span class="${p.theme?'gr':''}">${plain(p.title).toUpperCase()}</span>`).join('');
+$('#ticker').innerHTML=tk+tk;
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.querySelectorAll('.stat b').forEach(b=>{const to=+b.dataset.to;if(reduce){b.textContent=to;return}let t0=null;const f=t=>{t0??=t;const k=Math.min(1,(t-t0)/1100);b.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};setTimeout(()=>requestAnimationFrame(f),300)});
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(()=>t.style.transitionDelay='',1000)}}),{threshold:.12}):null;
+document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
 
 /* ---------- Role ---------- */
 $('#roleGrid').innerHTML=[
