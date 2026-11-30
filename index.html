@@ -111,6 +111,33 @@ section{padding:60px 0}
 .roleItem small{display:block;color:#806a37;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;margin-bottom:7px}
 .roleItem b{font-size:14.5px;line-height:1.45}
 
+.roleItem{position:relative;transition:transform .3s cubic-bezier(.3,1.35,.5,1),border-color .3s}
+.roleItem:hover{transform:translateY(-4px);border-color:#d7b866}
+.roleItem .ri{font-size:22px;display:block;margin-bottom:10px}
+.roleItem p{margin:8px 0 0;color:var(--muted);font-size:13px;line-height:1.6;font-weight:500}
+.howTitle{margin:34px 0 14px;font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#806a37}
+.how{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;counter-reset:h}
+.how div{position:relative;padding:16px;border-radius:16px;background:#fff;border:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.55}
+.how b{display:block;color:var(--ink);font-size:14px;margin-bottom:4px}
+.how div:before{counter-increment:h;content:"0" counter(h);display:block;font-size:10px;font-weight:900;letter-spacing:.12em;color:#1d6a49;margin-bottom:8px}
+.contact{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;padding:34px;align-items:center}
+.contact h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.05em;margin:14px 0 10px;line-height:1.05}
+.contact p{color:var(--muted);line-height:1.7;margin:0}
+.cList{display:grid;gap:10px}
+.cItem{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;background:#fff;border:1px solid var(--line);color:inherit;text-decoration:none;transition:transform .3s cubic-bezier(.3,1.35,.5,1),border-color .3s,box-shadow .3s}
+.cItem:hover{transform:translateX(6px);border-color:#8fc9a8;box-shadow:0 12px 26px rgba(29,106,73,.1)}
+.cItem .ci{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:20px;background:linear-gradient(145deg,#fbfdf8,#d3ecdc);flex:0 0 auto}
+.cItem small{display:block;font-size:10px;font-weight:900;letter-spacing:.12em;color:var(--muted)}
+.cItem b{font-size:15px;overflow-wrap:anywhere}
+.cItem>span:nth-child(2){min-width:0}
+@media(max-width:620px){.cItem{padding:14px}.cItem b{font-size:14px}}
+.cItem .go{margin-left:auto;color:#1d6a49;font-weight:900}
+.glance{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;margin:18px 0}
+.tool{cursor:pointer}
+.roleGrid{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.roleGrid{grid-template-columns:1fr 1fr}.how{grid-template-columns:1fr 1fr}.contact{grid-template-columns:1fr;padding:24px}.glance{grid-template-columns:1fr}}
+@media(max-width:620px){.roleGrid,.how{grid-template-columns:1fr}}
+
 /* MODAL */
 .modal{position:fixed;inset:0;z-index:50;display:none;align-items:flex-start;justify-content:center;padding:28px 16px;background:rgba(41,38,31,.38);backdrop-filter:blur(6px);overflow-y:auto}
 .modal.open{display:flex;animation:fade .25s ease}
@@ -285,7 +312,7 @@ section{padding:60px 0}
 <nav class="nav"><div class="wrap navin">
 <a class="brand" href="#top">MARZUKI <span>TOOL SUITE</span></a>
 <div class="navlinks">
-<a href="#suite">Tool Suite</a><a href="#projects">Projects</a><a href="#role">My Role</a><a href="#contact">Contact</a>
+<a href="#suite">Tools</a><a href="#role">My Role</a><a href="#contact">Contact</a>
 </div>
 </div></nav>
 
@@ -307,7 +334,7 @@ section{padding:60px 0}
 <span class="creatorMark">M</span>
 <div><strong>Created &amp; Developed by Marzuki</strong><br><span>Procurement, Supply Chain &amp; Expediting Professional</span></div>
 </div>
-<a class="btn primary" href="#suite">Explore the suite →</a>
+<span style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#contact">Contact me</a><a class="btn primary" href="#suite">Explore the tools →</a></span>
 </div>
 <div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
 </div></section>
@@ -315,43 +342,31 @@ section{padding:60px 0}
 <!-- SUITE LAUNCHER -->
 <section id="suite" style="padding-top:30px"><div class="wrap">
 <div class="sectionHead rv">
-<h2>Tool Suite</h2>
-<p>Pick a category. Each card opens a live demo or the full write-up of how it works.</p>
+<h2>Tools I built</h2>
+<p>Pick a category. Click a card for the workflow and features, or jump straight into its live demo.</p>
 </div>
 <div class="filters rv" id="filters"></div>
 <div class="suite" id="suiteGrid"></div>
 <p class="suiteNote rv">◆ Gold = earlier procurement tools · ◆ Green = SCMS, the supply chain management system built after.</p>
 </div></section>
 
-<!-- PROJECTS CAROUSEL -->
-<section id="projects"><div class="wrap">
-<div class="sectionHead rv">
-<h2>Project deep dives</h2>
-<p>One tool per slide. Swipe, use the arrows or the tabs. <b>Detail</b> shows the workflow and features.</p>
-</div>
-
-<div class="ptabs" id="ptabs" role="tablist"></div>
-
-<div class="carousel" id="carousel" aria-roledescription="carousel">
-<div class="viewport"><div class="track" id="track"></div></div>
-<div class="ctrl">
-<div class="dots" id="dots"></div>
-<div class="arrows">
-<span class="counter" id="counter"></span>
-<button class="arrow" id="prev" aria-label="Previous project">←</button>
-<button class="arrow" id="next" aria-label="Next project">→</button>
-</div>
-</div>
-</div>
-</div></section>
-
 <!-- ROLE -->
 <section id="role"><div class="wrap">
 <div class="sectionHead rv">
 <h2>My Role</h2>
-<p>End-to-end ownership: from understanding the operational problem to delivering a tool the team actually uses.</p>
+<p>I work in procurement and supply chain, and I build the tools my own team uses. The same person who chases the vendor also designs the screen that tracks the chase.</p>
 </div>
 <div class="roleGrid" id="roleGrid"></div>
+<div class="howTitle rv">How every tool gets built</div>
+<div class="how" id="how"></div>
+</div></section>
+
+<!-- CONTACT -->
+<section id="contact" style="padding-top:20px"><div class="wrap">
+<div class="contact glass rv">
+<div><span class="eyebrow">Contact</span><h2>Let's talk procurement &amp; systems.</h2><p>Open to roles and projects in procurement, supply chain, expediting and process digitalisation.</p></div>
+<div class="cList" id="cList"></div>
+</div>
 </div></section>
 
 </main>
@@ -364,7 +379,7 @@ section{padding:60px 0}
 </div>
 </div>
 
-<footer class="footer" id="contact"><div class="wrap footerLine">
+<footer class="footer"><div class="wrap footerLine">
 <span><strong>Created &amp; Developed by Marzuki</strong> · Procurement &amp; SCM Tool Suite</span>
 <span>© 2026 Marzuki · All data shown is fictional / sanitized.</span>
 </div></footer>
@@ -651,7 +666,7 @@ const projects=[
 const CATS=[['all','All tools'],['scms','SCMS (green)'],['gel','Earlier tools (gold)'],['proc','Procurement'],['log','Logistics'],['mon','Monitoring'],['auto','Automation']];
 const plain=h=>h.replace(/<[^>]+>/g,'');
 $('#filters').innerHTML=CATS.map(([k,l])=>`<button class="fchip${k==='all'?' on':''}" data-cat="${k}">${l}<b>${k==='all'?projects.length:projects.filter(p=>p.cats.includes(k)).length}</b></button>`).join('');
-$('#suiteGrid').innerHTML=projects.map((p,i)=>`<article class="tool${p.theme?' '+p.theme:''} rv" data-cats="${p.cats.join(' ')}" style="transition-delay:${(i%4)*70}ms">
+$('#suiteGrid').innerHTML=projects.map((p,i)=>`<article class="tool${p.theme?' '+p.theme:''} rv" data-detail="${i}" tabindex="0" data-cats="${p.cats.join(' ')}" style="transition-delay:${(i%4)*70}ms">
  <div class="top"><span class="ico">${p.ico}</span><span class="era">${p.theme?'SCMS':'GOLD ERA'}</span></div>
  <h3>${plain(p.title)}</h3><p>${p.short}</p>
  <div class="tags">${p.stack.slice(0,3).map(x=>`<span>${x}</span>`).join('')}</div>
@@ -670,69 +685,29 @@ document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add(
 
 /* ---------- Role ---------- */
 $('#roleGrid').innerHTML=[
- ['Process','Procurement, expediting &amp; logistics workflow requirements'],
- ['System','Dashboard, tracking, search, and automation design'],
- ['Data','PO, invoice, payment, delivery, and purchase-history visibility'],
- ['UI / UX','Gold, green &amp; glass interfaces built around real users']
-].map(([s,b])=>`<div class="roleItem"><small>${s}</small><b>${b}</b></div>`).join('');
+ ['🧾','Procurement &amp; expediting','Daily sourcing, RFQ, quotation comparison, vendor follow-up and open order chasing. The problems these tools solve are ones I handle myself.'],
+ ['🗺','Process design','Turn messy handovers into clear stages with one owner, a target in days and a next action: PR to award, 12-stage repair, open order follow-up.'],
+ ['🛠','System builder','From spreadsheet to web app: dashboards, vendor links, approval matrix by value, sealed award reports and desktop automation.'],
+ ['📈','Data &amp; control','Aging, saving vs average quote, overdue per buyer and site, and reconciliation against the ERP so the numbers can be trusted.'],
+ ['🎨','UI / UX','Interfaces for warehouse, buyers, planners, managers and vendors: clear status, one main button, readable on phone and TV.'],
+ ['🤝','Rollout &amp; adoption','Train users, collect feedback on the floor and ship improvements every week so the tool stays in use.']
+].map(([i,t,d],k)=>`<div class="roleItem rv" style="transition-delay:${k%3*80}ms"><span class="ri">${i}</span><small>${pad(k)}</small><b>${t}</b><p>${d}</p></div>`).join('');
+$('#how').innerHTML=[['Observe','Sit with the team, list every manual step and delay.'],['Map','Draw the flow: stages, owners, targets, approvals.'],['Build','Prototype fast with real screens and sample data.'],['Roll out','Train users and move live work in.'],['Improve','Measure aging and saving, then refine.']].map(([t,d],k)=>`<div class="rv" style="transition-delay:${k*70}ms"><b>${t}</b>${d}</div>`).join('');
+const LINKEDIN=''; // isi dengan https://www.linkedin.com/in/<username>
+$('#cList').innerHTML=[
+ ['✉️','EMAIL','marzukiabo00@gmail.com','mailto:marzukiabo00@gmail.com'],
+ ['💬','WHATSAPP','0895-0106-9143','https://wa.me/6289501069143'],
+ ...(LINKEDIN?[['in','LINKEDIN','View profile',LINKEDIN]]:[])
+].map(([i,l,v,h])=>`<a class="cItem" href="${h}"${h.startsWith('http')?' target="_blank" rel="noopener"':''}><span class="ci">${i}</span><span><small>${l}</small><b>${v}</b></span><span class="go">→</span></a>`).join('');
+document.querySelectorAll('#roleGrid .rv,#how .rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
 
-/* =========================================================
-   CAROUSEL
-   ========================================================= */
-let idx=0;
-const track=$('#track'), dots=$('#dots'), ptabs=$('#ptabs');
-track.innerHTML=projects.map((p,i)=>`
-<div class="slide" role="group" aria-roledescription="slide" aria-label="${i+1} of ${projects.length}">
- <article class="glass pcard${p.theme?' theme-'+p.theme:''}">
-  <div>
-   <span class="eyebrow">${p.label}</span>
-   <h3>${p.title}</h3>
-   <p class="lead">${p.lead}</p>
-   <ul class="points">${p.points.map(x=>`<li>${x}</li>`).join('')}</ul>
-   <div class="tech">${chips(p.stack)}</div>
-   <div class="cardFoot">
-    <button class="btn primary" data-detail="${i}">Detail →</button>${p.demo?`<a class="btn" href="${p.demo}">Live Demo ↗</a>`:''}
-    <span class="status ${p.status[0]}">${p.status[1]}</span>
-   </div>
-  </div>
-  <div>${p.visual}</div>
- </article>
-</div>`).join('');
-dots.innerHTML=projects.map((p,i)=>`<button aria-label="Go to project ${i+1}" data-go="${i}"></button>`).join('');
-ptabs.innerHTML=projects.map((p,i)=>`<button class="ptab" role="tab" data-go="${i}">${pad(i)} · ${p.tab}</button>`).join('');
-
-function go(i){
- idx=Math.max(0,Math.min(projects.length-1,i));
- track.style.transform=`translateX(-${idx*100}%)`;
- document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('active',+b.dataset.go===idx));
- document.querySelectorAll('.ptab').forEach(b=>b.setAttribute('aria-selected',+b.dataset.go===idx));
- track.querySelectorAll('.slide').forEach((s,k)=>{s.inert=k!==idx;s.setAttribute('aria-hidden',k!==idx)});
- $('#counter').textContent=`${pad(idx)} / ${pad(projects.length-1)}`;
- $('#prev').disabled=idx===0; $('#next').disabled=idx===projects.length-1;
-}
-$('#prev').onclick=()=>go(idx-1);
-$('#next').onclick=()=>go(idx+1);
 document.addEventListener('click',e=>{
- const g=e.target.closest('[data-go]'); if(g) go(+g.dataset.go);
+ if(e.target.closest('a'))return;
  const d=e.target.closest('[data-detail]'); if(d) openDetail(+d.dataset.detail);
 });
-
-/* swipe */
-let sx=0,sy=0,drag=false;
-const vp=$('.viewport');
-vp.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;drag=true},{passive:true});
-vp.addEventListener('touchend',e=>{
- if(!drag)return; drag=false;
- const dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
- if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)) go(idx+(dx<0?1:-1));
-},{passive:true});
-
-/* keyboard */
 document.addEventListener('keydown',e=>{
  if($('#modal').classList.contains('open')){ if(e.key==='Escape') closeDetail(); return; }
- if(e.target.matches('input,textarea'))return;
- if(e.key==='ArrowRight') go(idx+1);
- if(e.key==='ArrowLeft') go(idx-1);
+ if(e.key==='Enter'&&e.target.matches&&e.target.matches('.tool[data-detail]')) openDetail(+e.target.dataset.detail);
 });
 
 /* =========================================================
@@ -744,7 +719,8 @@ function openDetail(i){
  lastFocus=document.activeElement;
  $('#modalTitle').innerHTML=p.title.replace(/<[^>]+>/g,'');
  $('.panel').className='panel'+(p.theme?' theme-'+p.theme:'');
- $('#modalBody').innerHTML=p.detail();
+ const html=p.detail(),k=html.indexOf('</p>')+4;
+ $('#modalBody').innerHTML=html.slice(0,k)+`<div class="glance"><div><ul class="points">${p.points.map(x=>`<li>${x}</li>`).join('')}</ul><div class="tech">${chips(p.stack)}</div><div class="cardFoot"><span class="status ${p.status[0]}">${p.status[1]}</span></div></div><div>${p.visual}</div></div>`+html.slice(k);
  $('#modal').classList.add('open');
  $('#modal').setAttribute('aria-hidden','false');
  $('#modal').scrollTop=0;
@@ -846,7 +822,6 @@ function initErp(){
  $('#erpResult').innerHTML=listAll();
 }
 
-go(0);
 </script>
 
 </body>
