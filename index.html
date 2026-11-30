@@ -693,11 +693,11 @@ $('#roleGrid').innerHTML=[
  ['🤝','Rollout &amp; adoption','Train users, collect feedback on the floor and ship improvements every week so the tool stays in use.']
 ].map(([i,t,d],k)=>`<div class="roleItem rv" style="transition-delay:${k%3*80}ms"><span class="ri">${i}</span><small>${pad(k)}</small><b>${t}</b><p>${d}</p></div>`).join('');
 $('#how').innerHTML=[['Observe','Sit with the team, list every manual step and delay.'],['Map','Draw the flow: stages, owners, targets, approvals.'],['Build','Prototype fast with real screens and sample data.'],['Roll out','Train users and move live work in.'],['Improve','Measure aging and saving, then refine.']].map(([t,d],k)=>`<div class="rv" style="transition-delay:${k*70}ms"><b>${t}</b>${d}</div>`).join('');
-const LINKEDIN=''; // isi dengan https://www.linkedin.com/in/<username>
+const LINKEDIN='https://www.linkedin.com/in/marzuki-abo-088209186/';
 $('#cList').innerHTML=[
  ['✉️','EMAIL','marzukiabo00@gmail.com','mailto:marzukiabo00@gmail.com'],
  ['💬','WHATSAPP','0895-0106-9143','https://wa.me/6289501069143'],
- ...(LINKEDIN?[['in','LINKEDIN','View profile',LINKEDIN]]:[])
+ ...(LINKEDIN?[['🔗','LINKEDIN','marzuki-abo-088209186',LINKEDIN]]:[])
 ].map(([i,l,v,h])=>`<a class="cItem" href="${h}"${h.startsWith('http')?' target="_blank" rel="noopener"':''}><span class="ci">${i}</span><span><small>${l}</small><b>${v}</b></span><span class="go">→</span></a>`).join('');
 document.querySelectorAll('#roleGrid .rv,#how .rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
 
